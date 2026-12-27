@@ -1,0 +1,24 @@
+/*
+{"name":"Snow Only","author":"Custom theme","description":"Animated snow overlay without changing the existing TIDAL or Radiant Lyrics background"}
+*/
+html::after {
+  content: "";
+  position: fixed;
+  inset: -280px 0 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 23px 34px, #ffffffb3 1.2px, transparent 2.5px),
+    radial-gradient(circle at 80px 75px, #ffffffcc 2px, transparent 3.8px),
+    radial-gradient(circle at 140px 19px, #ffffff88 0.8px, transparent 2px);
+  background-size: 137px 197px, 211px 263px, 173px 223px;
+  animation: tidal-snow-only 15s linear infinite;
+  opacity: .8;
+}
+@keyframes tidal-snow-only {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 137px 394px, -211px 789px, 173px 223px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html::after { animation: none; }
+}
